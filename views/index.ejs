@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <title>Flower Boutique</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<h1>🌸 Flower Boutique</h1>
+
+<h3 class="bio"> Неувяхващи цветя, оставящи спомен за цял живот. </h3>
+
+<div class="products">
+
+    <% products.forEach(p => { %>
+
+        <div class="card">
+            <img src="<%= p.image %>" alt="букет">
+
+            <h2><%= p.name %></h2>
+
+            <p><%= p.description %></p>
+
+            <p class="price"><%= p.price %> €</p>
+
+            <a href="/product/<%= p.id %>">Виж повече</a>
+        </div>
+
+    <% }) %>
+
+</div>
+
+<!-- JS -->
+<script src="/js/script.js"></script>
+
+</body>
+</html>

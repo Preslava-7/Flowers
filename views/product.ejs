@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <title>Product</title>
+
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    
+<h1><%= product.name %></h1>
+
+<img src="<%= product.image %>" width="250">
+
+<p><%= product.description %></p>
+<p class="price"><%= product.price %> €</p>
+
+<hr>
+
+
+<h2>Поръчка</h2>
+
+<form action="/order" method="POST">
+    <input type="text" name="name" placeholder="Име" required><br><br>
+    <input type="text" name="address" placeholder="Адрес" required><br><br>
+
+    <input type="hidden" name="product" value="<%= product.name %>">
+
+    <button type="submit">Поръчай</button>
+</form>
+
+<hr>
+
+<h2>Ревю</h2>
+
+<form action="/review" method="POST">
+    <textarea name="content" placeholder="Напиши ревю"></textarea>
+
+    <input type="hidden" name="product" value="<%= product.name %>">
+
+    <button type="submit">Изпрати</button>
+</form>
+
+<h3>Мнения:</h3>
+
+<h3>Мнения:</h3>
+
+<div>
+    <% if (!reviews || reviews.length === 0) { %>
+        <p>Няма ревюта още.</p>
+    <% } %>
+
+    <% if (reviews) { %>
+        <% reviews.forEach(r => { %>
+            <p><%= r.content %></p>
+        <% }) %>
+    <% } %>
+</div>
